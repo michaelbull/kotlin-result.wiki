@@ -1,6 +1,10 @@
 # Haskell
 
-### [`Data.Either.either`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:either)
+Mappings from Haskell's [`Either`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html) type to `kotlin-result`.
+
+---
+
+### [`Either.either`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:either)
 
 `<V, E, U> Result<V, E>.mapBoth(success: (V) -> U, failure: (E) -> U): U`
 
@@ -16,7 +20,7 @@ val value: String = ok("he").mapBoth(
 
 ---
 
-### [`Data.Either.lefts`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:lefts)
+### [`Either.lefts`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:lefts)
 
 `<V, E> Iterable<Result<V, E>>.getAll(): List<V>`
 
@@ -32,7 +36,7 @@ val values: List<String> = getAll(
 
 ---
 
-### [`Data.Either.rights`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:rights)
+### [`Either.rights`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:rights)
 
 `<V, E> Iterable<Result<V, E>>.getAllErrors(): List<E>`
 
@@ -48,7 +52,7 @@ val errors: List<String> = getAllErrors(
 
 ---
 
-### [`Data.Either.isLeft`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:isLeft)
+### [`Either.isLeft`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:isLeft)
 
 Return `true` if the result is a `Ok`, `false` otherwise.
 
@@ -61,7 +65,7 @@ if (result is Ok) {
 
 ---
 
-### [`Data.Either.isRight`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:isRight)
+### [`Either.isRight`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:isRight)
 
 Return `true` if the result is a `Error`, `false` otherwise.
 
@@ -74,7 +78,7 @@ if (result is Error) {
 
 ---
 
-### [`Data.Either.fromLeft`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:fromLeft)
+### [`Either.fromLeft`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:fromLeft)
 
 `<V, E> Result<V, E>.getOr(default: V): V`
 
@@ -87,7 +91,7 @@ val value: String = err("error").getOr("default")
 
 ---
 
-### [`Data.Either.fromRight`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:fromRight)
+### [`Either.fromRight`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:fromRight)
 
 `<V, E> Result<V, E>.getErrorOr(default: E): E`
 
@@ -100,7 +104,7 @@ val error: String = ok("hello").getErrorOr("world")
 
 ---
 
-### [`Data.Either.partitionEithers`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:partitionEithers)
+### [`Either.partitionEithers`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:partitionEithers)
 
 `<V, E> Iterable<Result<V, E>>.partition(): Pair<List<V>, List<E>>`
 
@@ -124,7 +128,7 @@ val pairs: Pair<List<String>, List<String>> = partition(
 
 ---
 
-### [`Data.Bifunctor.bimap`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Bifunctor.html#v:bimap)
+### [`Bifunctor.bimap`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Bifunctor.html#v:bimap)
 
 Map over both arguments at the same time.
 
