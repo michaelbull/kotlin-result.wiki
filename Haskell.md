@@ -7,11 +7,11 @@
 If the value is `Ok(V)`, apply the first function to `V`; if it is `Error(E)`, apply the second function to `E`.
 
 ```kotlin
-val value: String = ok("i").mapBoth(
+val value: String = ok("he").mapBoth(
     success = { "$it succeeded" },
     failure = { "$it failed" }
 )
-// value = "it succeeded"
+// value = "he succeeded"
 ```
 
 ---
