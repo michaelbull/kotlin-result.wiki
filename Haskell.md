@@ -128,6 +128,8 @@ val pairs: Pair<List<String>, List<String>> = partition(
 
 ### [`Bifunctor.bimap`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Bifunctor.html#v:bimap)
 
+`<V, E, U, F> Result<V, U>.mapEither(success: (V) -> E, failure: (U) -> F): Result<E, F>`
+
 Map over both arguments at the same time.
 
 ```kotlin
