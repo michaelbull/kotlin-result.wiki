@@ -1,5 +1,3 @@
-# Elm
-
 Mappings from Elm's [`Result`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result) type to `kotlin-result`.
 
 ---
