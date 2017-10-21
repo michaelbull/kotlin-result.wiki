@@ -1,5 +1,3 @@
-# Rust
-
 Mappings from Rust's [`Result`](https://doc.rust-lang.org/std/result/enum.Result.html) type to `kotlin-result`.
 
 ---
