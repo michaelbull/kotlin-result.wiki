@@ -1,5 +1,9 @@
 # Elm
 
+Mappings from Elm's [`Result`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result) type to `kotlin-result`.
+
+---
+
 ### [`Result.map`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result#map)
 
 `<V, E, U> Result<V, E>.map(transform: (V) -> U): Result<U, E>`
