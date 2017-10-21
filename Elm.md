@@ -56,7 +56,7 @@ val error = err("example").get()
 
 ### [`Result.mapError`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result#mapError)
 
-`<V, E, U> Result<V, E>.mapError(transform: (E) -> U): Result<V, U>`
+`<V, E, F> Result<V, E>.mapError(transform: (E) -> F): Result<V, F>`
 
 Transform an `Err` value.
 
