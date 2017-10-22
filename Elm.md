@@ -9,7 +9,7 @@ Mappings from Elm's [`Result`](http://package.elm-lang.org/packages/elm-lang/cor
 Apply a function to a `Result`. If the result is `Ok`, it will be converted. If the result is an `Error`, the same error value will propagate through.
 
 ```kotlin
-val value = ok(10).map { it + 20 }.get()
+val value = Ok(10).map { it + 20 }.get()
 // value = 30
 ```
 
@@ -22,7 +22,7 @@ val value = ok(10).map { it + 20 }.get()
 Chain together a sequence of computations that may fail.
 
 ```kotlin
-val value = ok(20).andThen { ok(it + 30) }.andThen { ok(it + 40) }.get()
+val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 // value = 90
 ```
 
@@ -35,7 +35,7 @@ val value = ok(20).andThen { ok(it + 30) }.andThen { ok(it + 40) }.get()
 If the result is `Ok` return the value, but if the result is an `Error` then return a given default value.
 
 ```kotlin
-val value = err("error").getOr("default")
+val value = Error("error").getOr("default")
 // value = default
 ```
 
@@ -48,8 +48,8 @@ val value = err("error").getOr("default")
 If the result is `Ok` return the value, but if the result is an `Error` then return `null`.
 
 ```kotlin
-val value = ok(230).get()
-val error = err("example").get()
+val value = Ok(230).get()
+val error = Error("example").get()
 // value = 230
 // error = null
 ```
@@ -63,7 +63,7 @@ val error = err("example").get()
 Transform an `Err` value.
 
 ```kotlin
-val error = ok(55).andThen { err(100) }.mapError { err(500) }.getError()
+val error = Ok(55).andThen { Error(100) }.mapError { Error(500) }.getError()
 // error = 500
 ```
 
@@ -74,7 +74,7 @@ val error = ok(55).andThen { err(100) }.mapError { err(500) }.getError()
 Check whether the result is `Ok` without unwrapping it.
 
 ```kotlin
-val result = ok(500)
+val result = Ok(500)
 if (result is Ok) {
     println("Result is ok")
 }
@@ -87,7 +87,7 @@ if (result is Ok) {
 Check whether the result is `Error` without unwrapping it.
 
 ```kotlin
-val result = err(500)
+val result = Error(500)
 if (result is Error) {
     println("Result is not ok")
 }
@@ -102,7 +102,7 @@ if (result is Error) {
 Turn a `Result<V, E>` to a `V`, by applying the conversion function specified to the `E`.
 
 ```kotlin
-val value = err("hello").getOrElse { "world" }
+val value = Error("hello").getOrElse { "world" }
 // value = "world"
 ```
 
@@ -115,7 +115,7 @@ val value = err("hello").getOrElse { "world" }
 Convert a `Result<V, E>` to a `U` by applying either a function if the `Result` is an `Error` or a function if the `Result` is `Ok`. Both of these functions must return the same type.
 
 ```kotlin
-val value: String = ok("he").mapBoth(
+val value: String = Ok("he").mapBoth(
     success = { "$it succeeded" },
     failure = { "$it failed" }
 )
@@ -131,7 +131,7 @@ val value: String = ok("he").mapBoth(
 Returns a `Result`'s value if the `Result` is an `Ok`, or the given default value if the `Result` is an `Error`.
 
 ```kotlin
-val value: String = err("error").getOr("default")
+val value: String = Error("error").getOr("default")
 // value = "default"
 ```
 
@@ -145,9 +145,9 @@ Combine an `Iterable` of `Result`s into a single `Result` (holding a `List`).
 
 ```kotlin
 val values = combine(
-    ok(20),
-    ok(40),
-    ok(60)
+    Ok(20),
+    Ok(40),
+    Ok(60)
 ).get()
 // values = [ 20, 40, 60 ]
 ```
