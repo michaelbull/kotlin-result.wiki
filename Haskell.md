@@ -38,7 +38,7 @@ val values: List<String> = getAll(
 
 `<V, E> Iterable<Result<V, E>>.getAllErrors(): List<E>`
 
-Extracts from an `Iterable` of `Result` all the `Error` elements. All the `Error` elements are extracted in order.
+Extracts from an `Iterable` of `Result` all the `Err` elements. All the `Err` elements are extracted in order.
 
 ```kotlin
 val errors: List<String> = getAllErrors(
@@ -65,7 +65,7 @@ if (result is Ok) {
 
 ### [`Either.isRight`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:isRight)
 
-Return `true` if the result is a `Error`, `false` otherwise.
+Return `true` if the result is a `Err`, `false` otherwise.
 
 ```kotlin
 val result = Err(600)
@@ -93,7 +93,7 @@ val value: String = Err("error").getOr("default")
 
 `<V, E> Result<V, E>.getErrorOr(default: E): E`
 
-Return the error of an `Error`-result or a default value otherwise.
+Return the error of an `Err`-result or a default value otherwise.
 
 ```kotlin
 val error: String = Ok("hello").getErrorOr("world")
@@ -106,7 +106,7 @@ val error: String = Ok("hello").getErrorOr("world")
 
 `<V, E> Iterable<Result<V, E>>.partition(): Pair<List<V>, List<E>>`
 
-Partitions an `Iterable` of `Result` into a `Pair` of two `List`s. All the `Ok` elements are extracted, in order, to the first value of the `Pair`. Similarly the `Error` elements are extracted to the second value of the `Pair`.
+Partitions an `Iterable` of `Result` into a `Pair` of two `List`s. All the `Ok` elements are extracted, in order, to the first value of the `Pair`. Similarly the `Err` elements are extracted to the second value of the `Pair`.
 
 ```kotlin
 val pairs: Pair<List<String>, List<String>> = partition(
