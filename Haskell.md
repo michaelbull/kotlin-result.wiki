@@ -6,7 +6,7 @@ Mappings from Haskell's [`Either`](https://hackage.haskell.org/package/base-4.10
 
 `<V, E, U> Result<V, E>.mapBoth(success: (V) -> U, failure: (E) -> U): U`
 
-If the value is `Ok(V)`, apply the first function to `V`; if it is `Error(E)`, apply the second function to `E`.
+If the value is `Ok(V)`, apply the first function to `V`; if it is `Err(E)`, apply the second function to `E`.
 
 ```kotlin
 val value: String = Ok("he").mapBoth(
@@ -42,8 +42,8 @@ Extracts from an `Iterable` of `Result` all the `Error` elements. All the `Error
 
 ```kotlin
 val errors: List<String> = getAllErrors(
-    Error("error 1"),
-    Error("error 2")
+    Err("error 1"),
+    Err("error 2")
 )
 // errors = [ "error 1", "error 2" ]
 ```
@@ -68,8 +68,8 @@ if (result is Ok) {
 Return `true` if the result is a `Error`, `false` otherwise.
 
 ```kotlin
-val result = error(600)
-if (result is Error) {
+val result = Err(600)
+if (result is Err) {
     println("Result is not ok")
 }
 ```
@@ -83,7 +83,7 @@ if (result is Error) {
 Return the value of an `Ok`-result or a default value otherwise.
 
 ```kotlin
-val value: String = Error("error").getOr("default")
+val value: String = Err("error").getOr("default")
 // value = "default"
 ```
 
@@ -110,15 +110,15 @@ Partitions an `Iterable` of `Result` into a `Pair` of two `List`s. All the `Ok` 
 
 ```kotlin
 val pairs: Pair<List<String>, List<String>> = partition(
-    Error("c#"),
+    Err("c#"),
     Ok("haskell"),
-    Error("java"),
+    Err("java"),
     Ok("f#"),
-    Error("c"),
+    Err("c"),
     Ok("elm"),
-    Error("lua"),
+    Err("lua"),
     Ok("clojure"),
-    Error("javascript")
+    Err("javascript")
 )
 // pairs.first = [ "haskell", "f#", "elm", "clojure" ]
 // pairs.second = [ "c#", "java", "c", "lua", "javascript"]
@@ -133,10 +133,10 @@ val pairs: Pair<List<String>, List<String>> = partition(
 Map over both arguments at the same time.
 
 ```kotlin
-val result: Result<String, String> = Error("the reckless").mapEither(
+val result: Result<String, String> = Err("the reckless").mapEither(
     success = { "the wild youth" },
     failure = { "the truth" }
 )
 
-// result = Error("the truth")
+// result = Err("the truth")
 ```
