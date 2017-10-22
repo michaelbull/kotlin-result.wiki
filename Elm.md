@@ -35,7 +35,7 @@ val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 If the result is `Ok` return the value, but if the result is an `Error` then return a given default value.
 
 ```kotlin
-val value = Error("error").getOr("default")
+val value = Err("error").getOr("default")
 // value = default
 ```
 
@@ -49,7 +49,7 @@ If the result is `Ok` return the value, but if the result is an `Error` then ret
 
 ```kotlin
 val value = Ok(230).get()
-val error = Error("example").get()
+val error = Err("example").get()
 // value = 230
 // error = null
 ```
@@ -63,7 +63,7 @@ val error = Error("example").get()
 Transform an `Err` value.
 
 ```kotlin
-val error = Ok(55).andThen { Error(100) }.mapError { Error(500) }.getError()
+val error = Ok(55).andThen { Err(100) }.mapError { Err(500) }.getError()
 // error = 500
 ```
 
@@ -87,7 +87,7 @@ if (result is Ok) {
 Check whether the result is `Error` without unwrapping it.
 
 ```kotlin
-val result = Error(500)
+val result = Err(500)
 if (result is Error) {
     println("Result is not ok")
 }
@@ -102,7 +102,7 @@ if (result is Error) {
 Turn a `Result<V, E>` to a `V`, by applying the conversion function specified to the `E`.
 
 ```kotlin
-val value = Error("hello").getOrElse { "world" }
+val value = Err("hello").getOrElse { "world" }
 // value = "world"
 ```
 
@@ -131,7 +131,7 @@ val value: String = Ok("he").mapBoth(
 Returns a `Result`'s value if the `Result` is an `Ok`, or the given default value if the `Result` is an `Error`.
 
 ```kotlin
-val value: String = Error("error").getOr("default")
+val value: String = Err("error").getOr("default")
 // value = "default"
 ```
 
