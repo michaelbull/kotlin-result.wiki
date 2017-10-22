@@ -9,7 +9,7 @@ Mappings from Haskell's [`Either`](https://hackage.haskell.org/package/base-4.10
 If the value is `Ok(V)`, apply the first function to `V`; if it is `Error(E)`, apply the second function to `E`.
 
 ```kotlin
-val value: String = ok("he").mapBoth(
+val value: String = Ok("he").mapBoth(
     success = { "$it succeeded" },
     failure = { "$it failed" }
 )
@@ -26,8 +26,8 @@ Extracts from an `Iterable` of `Result` all the `Ok` elements. All the `Ok` elem
 
 ```kotlin
 val values: List<String> = getAll(
-    ok("hello"),
-    ok("world")
+    Ok("hello"),
+    Ok("world")
 )
 // values = [ "hello", "world" ]
 ```
@@ -42,8 +42,8 @@ Extracts from an `Iterable` of `Result` all the `Error` elements. All the `Error
 
 ```kotlin
 val errors: List<String> = getAllErrors(
-    err("error 1"),
-    err("error 2")
+    Error("error 1"),
+    Error("error 2")
 )
 // errors = [ "error 1", "error 2" ]
 ```
@@ -55,7 +55,7 @@ val errors: List<String> = getAllErrors(
 Return `true` if the result is a `Ok`, `false` otherwise.
 
 ```kotlin
-val result = ok(500)
+val result = Ok(500)
 if (result is Ok) {
     println("Result is ok")
 }
@@ -83,7 +83,7 @@ if (result is Error) {
 Return the value of an `Ok`-result or a default value otherwise.
 
 ```kotlin
-val value: String = err("error").getOr("default")
+val value: String = Error("error").getOr("default")
 // value = "default"
 ```
 
@@ -96,7 +96,7 @@ val value: String = err("error").getOr("default")
 Return the error of an `Error`-result or a default value otherwise.
 
 ```kotlin
-val error: String = ok("hello").getErrorOr("world")
+val error: String = Ok("hello").getErrorOr("world")
 // error = "world"
 ```
 
@@ -110,15 +110,15 @@ Partitions an `Iterable` of `Result` into a `Pair` of two `List`s. All the `Ok` 
 
 ```kotlin
 val pairs: Pair<List<String>, List<String>> = partition(
-    err("c#"),
-    ok("haskell"),
-    err("java"),
-    ok("f#"),
-    err("c"),
-    ok("elm"),
-    err("lua"),
-    ok("clojure"),
-    err("javascript")
+    Error("c#"),
+    Ok("haskell"),
+    Error("java"),
+    Ok("f#"),
+    Error("c"),
+    Ok("elm"),
+    Error("lua"),
+    Ok("clojure"),
+    Error("javascript")
 )
 // pairs.first = [ "haskell", "f#", "elm", "clojure" ]
 // pairs.second = [ "c#", "java", "c", "lua", "javascript"]
@@ -133,7 +133,7 @@ val pairs: Pair<List<String>, List<String>> = partition(
 Map over both arguments at the same time.
 
 ```kotlin
-val result: Result<String, String> = err("the reckless").mapEither(
+val result: Result<String, String> = Error("the reckless").mapEither(
     success = { "the wild youth" },
     failure = { "the truth" }
 )
