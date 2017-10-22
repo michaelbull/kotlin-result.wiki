@@ -6,7 +6,7 @@ Mappings from Elm's [`Result`](http://package.elm-lang.org/packages/elm-lang/cor
 
 `<V, E, U> Result<V, E>.map(transform: (V) -> U): Result<U, E>`
 
-Apply a function to a `Result`. If the result is `Ok`, it will be converted. If the result is an `Error`, the same error value will propagate through.
+Apply a function to a `Result`. If the result is `Ok`, it will be converted. If the result is an `Err`, the same error value will propagate through.
 
 ```kotlin
 val value = Ok(10).map { it + 20 }.get()
@@ -32,7 +32,7 @@ val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 
 `<V, E> Result<V, E>.getOr(default: V): V`
 
-If the result is `Ok` return the value, but if the result is an `Error` then return a given default value.
+If the result is `Ok` return the value, but if the result is an `Err` then return a given default value.
 
 ```kotlin
 val value = Err("error").getOr("default")
@@ -45,7 +45,7 @@ val value = Err("error").getOr("default")
 
 `<V, E> Result<V, E>.get(): V?`
 
-If the result is `Ok` return the value, but if the result is an `Error` then return `null`.
+If the result is `Ok` return the value, but if the result is an `Err` then return `null`.
 
 ```kotlin
 val value = Ok(230).get()
@@ -84,7 +84,7 @@ if (result is Ok) {
 
 ### [`Result.Extra.isErr`](http://package.elm-lang.org/packages/circuithub/elm-result-extra/1.4.0/Result-Extra#isErr)
 
-Check whether the result is `Error` without unwrapping it.
+Check whether the result is `Err` without unwrapping it.
 
 ```kotlin
 val result = Err(500)
@@ -112,7 +112,7 @@ val value = Err("hello").getOrElse { "world" }
 
 `<V, E, U> Result<V, E>.mapBoth(success: (V) -> U, failure: (E) -> U): U`
 
-Convert a `Result<V, E>` to a `U` by applying either a function if the `Result` is an `Error` or a function if the `Result` is `Ok`. Both of these functions must return the same type.
+Convert a `Result<V, E>` to a `U` by applying either a function if the `Result` is an `Err` or a function if the `Result` is `Ok`. Both of these functions must return the same type.
 
 ```kotlin
 val value: String = Ok("he").mapBoth(
@@ -128,7 +128,7 @@ val value: String = Ok("he").mapBoth(
 
 `<V, E> Result<V, E>.getOr(default: V): V`
 
-Returns a `Result`'s value if the `Result` is an `Ok`, or the given default value if the `Result` is an `Error`.
+Returns a `Result`'s value if the `Result` is an `Ok`, or the given default value if the `Result` is an `Err`.
 
 ```kotlin
 val value: String = Err("error").getOr("default")
