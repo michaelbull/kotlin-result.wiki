@@ -7,7 +7,7 @@ Mappings from Rust's [`Result`](https://doc.rust-lang.org/std/result/enum.Result
 Returns `true` if the result is `Ok`.
 
 ```kotlin
-val result = ok(500)
+val result = Ok(500)
 if (result is Ok) {
     println("Result is ok")
 }
@@ -20,7 +20,7 @@ if (result is Ok) {
 Returns `true` if the result is `Error`.
 
 ```kotlin
-val result = err(500)
+val result = Error(500)
 if (result is Error) {
     println("Result is not ok")
 }
@@ -35,8 +35,8 @@ if (result is Error) {
 Converts from `Result<V, E>` to `V?`.
 
 ```kotlin
-val value = ok(230).get()
-val error = err("example").get()
+val value = Ok(230).get()
+val error = Error("example").get()
 // value = 230
 // error = null
 ```
@@ -48,8 +48,8 @@ val error = err("example").get()
 Converts from `Result<V, E>` to `E?`.
 
 ```kotlin
-val value = ok(230).getError()
-val error = err("example").getError()
+val value = Ok(230).getError()
+val error = Error("example").getError()
 // value = null
 // error = "example"
 ```
@@ -65,7 +65,7 @@ Maps a `Result<V, E>` to `Result<U, E>` by applying a function to a contained `O
 This function can be used to compose the results of two functions.
 
 ```kotlin
-val value = ok(10).map { it + 20 }.get()
+val value = Ok(10).map { it + 20 }.get()
 // value = 30
 ```
 
@@ -80,7 +80,7 @@ Maps a Result<V, E> to Result<V, F> by applying a function to a contained `Error
 This function can be used to pass through a successful result while handling an error.
 
 ```kotlin
-val error = ok(55).andThen { err(100) }.mapError { err(500) }.getError()
+val error = Ok(55).andThen { Error(100) }.mapError { Error(500) }.getError()
 // error = 500
 ```
 
@@ -95,7 +95,7 @@ Returns an `Iterator` over the possibly contained value.
 The iterator yields one value if the result is `Ok`, otherwise throws `NoSuchElementException`.
 
 ```kotlin
-val iterator = ok("hello").iterator()
+val iterator = Ok("hello").iterator()
 // iterator.hasNext() = true
 // iterator.next() = "hello"
 ```
@@ -111,7 +111,7 @@ Returns a `MutableIterator` over the possibly contained value.
 The iterator yields one value if the result is `Ok`, otherwise throws `NoSuchElementException`.
 
 ```kotlin
-val iterator = ok("hello").mutableIterator()
+val iterator = Ok("hello").mutableIterator()
 iterator.remove()
 // iterator.hasNext() = false
 // iterator.next() throws NoSuchElementException
@@ -126,7 +126,7 @@ iterator.remove()
 Returns `result` if the result is `Ok`, otherwise returns the `Error` value of `this`.
 
 ```kotlin
-val error = ok(300).and(err("hello world")).getError()
+val error = Ok(300).and(Error("hello world")).getError()
 // error = "hello world"
 ```
 
@@ -141,7 +141,7 @@ Calls `transform` if the result is `Ok`, otherwise returns the `Error` value of 
 This function can be used for control flow based on `Result` values.
 
 ```kotlin
-val value = ok(20).andThen { ok(it + 30) }.andThen { ok(it + 40) }.get()
+val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 // value = 90
 ```
 
@@ -154,7 +154,7 @@ val value = ok(20).andThen { ok(it + 30) }.andThen { ok(it + 40) }.get()
 Returns `result` if the result is `Error`, otherwise returns the `Ok` value of `self`.
 
 ```kotlin
-val value = ok(500).or(ok(1000)).get()
+val value = Ok(500).or(Ok(1000)).get()
 // value = 500
 ```
 
@@ -169,7 +169,7 @@ Calls `transform` if the result is `Error`, otherwise returns the `Ok` value of 
 This function can be used for control flow based on result values.
 
 ```kotlin
-val value = err(4000).orElse { ok(2000) }.get()
+val value = Error(4000).orElse { Ok(2000) }.get()
 // value = 2000
 ```
 
@@ -182,7 +182,7 @@ val value = err(4000).orElse { ok(2000) }.get()
 Unwraps a result, yielding the content of an `Ok`. Else, it returns `default`.
 
 ```kotlin
-val value = err("error").getOr("default")
+val value = Error("error").getOr("default")
 // value = default
 ```
 
@@ -195,7 +195,7 @@ val value = err("error").getOr("default")
 Unwraps a result, yielding the content of an `Ok`. If the value is an `Error` then it calls `transform` with its value.
 
 ```kotlin
-val value = err("hello").getOrElse { "world" }
+val value = Error("hello").getOrElse { "world" }
 // value = "world"
 ```
 
@@ -210,7 +210,7 @@ Unwraps a result, yielding the content of an `Ok`.
 Throws an `UnwrapException` if the value is an `Error`, with a message provided by the `Error`'s value.
 
 ```kotlin
-err(5000).unwrap()
+Error(5000).unwrap()
 // throws UnwrapException("called Result.wrap on an Error value 5000")
 ```
 
@@ -225,7 +225,7 @@ Unwraps a result, yielding the content of an `Ok`.
 Throws an `UnwrapException` if the value is an `Error`, with a message including the passed `message`, and the content of the `Error`.
 
 ```kotlin
-err(1994).expect("the year should be")
+Error(1994).expect("the year should be")
 // throws UnwrapException("the year should be 1994")
 ```
 
@@ -238,7 +238,7 @@ Unwraps a result, yielding the content of an `Error`.
 Throws an `UnwrapException` if the value is an `Ok`, with a custom message provided by the `Ok`'s value.
 
 ```kotlin
-val error = err("example").unwrapError()
+val error = Error("example").unwrapError()
 // error = "example"
 ```
 
@@ -253,6 +253,6 @@ Unwraps a result, yielding the content of an `Error`.
 Throws an `UnwrapException` if the value is an `Ok`, with a message including the passed `message`, and the content of the `Ok`.
 
 ```kotlin
-ok(2010).expectError("the year should be")
+Ok(2010).expectError("the year should be")
 // throws UnwrapException("the year should be 2010")
 ```
