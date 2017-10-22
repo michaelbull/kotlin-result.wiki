@@ -17,11 +17,11 @@ if (result is Ok) {
 
 ### [`Result.is_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.is_err)
 
-Returns `true` if the result is `Error`.
+Returns `true` if the result is `Err`.
 
 ```kotlin
-val result = Error(500)
-if (result is Error) {
+val result = Err(500)
+if (result is Err) {
     println("Result is not ok")
 }
 ```
@@ -36,7 +36,7 @@ Converts from `Result<V, E>` to `V?`.
 
 ```kotlin
 val value = Ok(230).get()
-val error = Error("example").get()
+val error = Err("example").get()
 // value = 230
 // error = null
 ```
@@ -49,7 +49,7 @@ Converts from `Result<V, E>` to `E?`.
 
 ```kotlin
 val value = Ok(230).getError()
-val error = Error("example").getError()
+val error = Err("example").getError()
 // value = null
 // error = "example"
 ```
@@ -60,7 +60,7 @@ val error = Error("example").getError()
 
 `<V, E, U> Result<V, E>.map(transform: (V) -> U): Result<U, E>`
 
-Maps a `Result<V, E>` to `Result<U, E>` by applying a function to a contained `Ok` value, leaving an `Error` value untouched.
+Maps a `Result<V, E>` to `Result<U, E>` by applying a function to a contained `Ok` value, leaving an `Err` value untouched.
 
 This function can be used to compose the results of two functions.
 
@@ -75,12 +75,12 @@ val value = Ok(10).map { it + 20 }.get()
 
 `<V, E, F> Result<V, E>.mapError(transform: (E) -> F): Result<V, F>`
 
-Maps a Result<V, E> to Result<V, F> by applying a function to a contained `Error` value, leaving an `Ok` value untouched.
+Maps a Result<V, E> to Result<V, F> by applying a function to a contained `Err` value, leaving an `Ok` value untouched.
 
 This function can be used to pass through a successful result while handling an error.
 
 ```kotlin
-val error = Ok(55).andThen { Error(100) }.mapError { Error(500) }.getError()
+val error = Ok(55).andThen { Err(100) }.mapError { Err(500) }.getError()
 // error = 500
 ```
 
@@ -123,10 +123,10 @@ iterator.remove()
 
 `<V, E> Result<V, E>.and(result: Result<V, E>): Result<V, E>`
 
-Returns `result` if the result is `Ok`, otherwise returns the `Error` value of `this`.
+Returns `result` if the result is `Ok`, otherwise returns the `Err` value of `this`.
 
 ```kotlin
-val error = Ok(300).and(Error("hello world")).getError()
+val error = Ok(300).and(Err("hello world")).getError()
 // error = "hello world"
 ```
 
@@ -136,7 +136,7 @@ val error = Ok(300).and(Error("hello world")).getError()
 
 `<V, E, U> Result<V, E>.andThen(transform: (V) -> Result<U, E>): Result<U, E>`
 
-Calls `transform` if the result is `Ok`, otherwise returns the `Error` value of `this`.
+Calls `transform` if the result is `Ok`, otherwise returns the `Err` value of `this`.
 
 This function can be used for control flow based on `Result` values.
 
@@ -151,7 +151,7 @@ val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 
 `<V, E> Result<V, E>.or(result: Result<V, E>): Result<V, E>`
 
-Returns `result` if the result is `Error`, otherwise returns the `Ok` value of `self`.
+Returns `result` if the result is `Err`, otherwise returns the `Ok` value of `self`.
 
 ```kotlin
 val value = Ok(500).or(Ok(1000)).get()
@@ -164,12 +164,12 @@ val value = Ok(500).or(Ok(1000)).get()
 
 `<V, E> Result<V, E>.orElse(transform: (E) -> Result<V, E>): Result<V, E>`
 
-Calls `transform` if the result is `Error`, otherwise returns the `Ok` value of `this`.
+Calls `transform` if the result is `Err`, otherwise returns the `Ok` value of `this`.
 
 This function can be used for control flow based on result values.
 
 ```kotlin
-val value = Error(4000).orElse { Ok(2000) }.get()
+val value = Err(4000).orElse { Ok(2000) }.get()
 // value = 2000
 ```
 
@@ -182,7 +182,7 @@ val value = Error(4000).orElse { Ok(2000) }.get()
 Unwraps a result, yielding the content of an `Ok`. Else, it returns `default`.
 
 ```kotlin
-val value = Error("error").getOr("default")
+val value = Err("error").getOr("default")
 // value = default
 ```
 
@@ -192,10 +192,10 @@ val value = Error("error").getOr("default")
 
 `<V, E> Result<V, E>.getOrElse(transform: (E) -> V): V`
 
-Unwraps a result, yielding the content of an `Ok`. If the value is an `Error` then it calls `transform` with its value.
+Unwraps a result, yielding the content of an `Ok`. If the value is an `Err` then it calls `transform` with its value.
 
 ```kotlin
-val value = Error("hello").getOrElse { "world" }
+val value = Err("hello").getOrElse { "world" }
 // value = "world"
 ```
 
@@ -207,11 +207,11 @@ val value = Error("hello").getOrElse { "world" }
 
 Unwraps a result, yielding the content of an `Ok`.
 
-Throws an `UnwrapException` if the value is an `Error`, with a message provided by the `Error`'s value.
+Throws an `UnwrapException` if the value is an `Err`, with a message provided by the `Err`'s value.
 
 ```kotlin
-Error(5000).unwrap()
-// throws UnwrapException("called Result.wrap on an Error value 5000")
+Err(5000).unwrap()
+// throws UnwrapException("called Result.wrap on an Err value 5000")
 ```
 
 ---
@@ -222,10 +222,10 @@ Error(5000).unwrap()
 
 Unwraps a result, yielding the content of an `Ok`.
 
-Throws an `UnwrapException` if the value is an `Error`, with a message including the passed `message`, and the content of the `Error`.
+Throws an `UnwrapException` if the value is an `Err`, with a message including the passed `message`, and the content of the `Err`.
 
 ```kotlin
-Error(1994).expect("the year should be")
+Err(1994).expect("the year should be")
 // throws UnwrapException("the year should be 1994")
 ```
 
@@ -233,12 +233,12 @@ Error(1994).expect("the year should be")
 
 ### [`Result.unwrap_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_err)
 
-Unwraps a result, yielding the content of an `Error`.
+Unwraps a result, yielding the content of an `Err`.
 
 Throws an `UnwrapException` if the value is an `Ok`, with a custom message provided by the `Ok`'s value.
 
 ```kotlin
-val error = Error("example").unwrapError()
+val error = Err("example").unwrapError()
 // error = "example"
 ```
 
@@ -248,7 +248,7 @@ val error = Error("example").unwrapError()
 
 `<V, E> Result<V, E>.expectError(message: String): E`
 
-Unwraps a result, yielding the content of an `Error`.
+Unwraps a result, yielding the content of an `Err`.
 
 Throws an `UnwrapException` if the value is an `Ok`, with a message including the passed `message`, and the content of the `Ok`.
 
