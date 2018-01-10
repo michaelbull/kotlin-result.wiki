@@ -30,12 +30,12 @@ val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 
 ### [`Result.withDefault`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result#withDefault)
 
-`<V, E> Result<V, E>.getOr(default: V): V`
+`<V, E> Result<V, E>.getOr(default: () -> V): V`
 
 If the result is `Ok` return the value, but if the result is an `Err` then return a given default value.
 
 ```kotlin
-val value = Err("error").getOr("default")
+val value = Err("error").getOr { "default" }
 // value = default
 ```
 
@@ -126,12 +126,12 @@ val value: String = Ok("he").mapBoth(
 
 ### [`Result.Extra.withDefault`](http://package.elm-lang.org/packages/circuithub/elm-result-extra/1.4.0/Result-Extra#withDefault)
 
-`<V, E> Result<V, E>.getOr(default: V): V`
+`<V, E> Result<V, E>.getOr(default: () -> V): V`
 
 Returns a `Result`'s value if the `Result` is an `Ok`, or the given default value if the `Result` is an `Err`.
 
 ```kotlin
-val value: String = Err("error").getOr("default")
+val value: String = Err("error").getOr { "default" }
 // value = "default"
 ```
 
