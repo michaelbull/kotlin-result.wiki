@@ -121,12 +121,12 @@ iterator.remove()
 
 ### [`Result.and`](https://doc.rust-lang.org/std/result/enum.Result.html#method.and)
 
-`<V, E> Result<V, E>.and(result: Result<V, E>): Result<V, E>`
+`<V, E> Result<V, E>.and(result: () -> Result<V, E>): Result<V, E>`
 
 Returns `result` if the result is `Ok`, otherwise returns the `Err` value of `this`.
 
 ```kotlin
-val error = Ok(300).and(Err("hello world")).getError()
+val error = Ok(300).and { Err("hello world") }.getError()
 // error = "hello world"
 ```
 
@@ -149,12 +149,12 @@ val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 
 ### [`Result.or`](https://doc.rust-lang.org/std/result/enum.Result.html#method.or)
 
-`<V, E> Result<V, E>.or(result: Result<V, E>): Result<V, E>`
+`<V, E> Result<V, E>.or(result: () -> Result<V, E>): Result<V, E>`
 
 Returns `result` if the result is `Err`, otherwise returns the `Ok` value of `self`.
 
 ```kotlin
-val value = Ok(500).or(Ok(1000)).get()
+val value = Ok(500).or { Ok(1000) }.get()
 // value = 500
 ```
 
@@ -177,12 +177,12 @@ val value = Err(4000).orElse { Ok(2000) }.get()
 
 ### [`Result.unwrap_or`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_or)
 
-`<V, E> Result<V, E>.getOr(default: V): V`
+`<V, E> Result<V, E>.getOr(default: () -> V): V`
 
 Unwraps a result, yielding the content of an `Ok`. Else, it returns `default`.
 
 ```kotlin
-val value = Err("error").getOr("default")
+val value = Err("error").getOr { "default" }
 // value = default
 ```
 
@@ -218,14 +218,14 @@ Err(5000).unwrap()
 
 ### [`Result.expect`](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect)
 
-`<V, E> Result<V, E>.expect(message: String): V`
+`<V, E> Result<V, E>.expect(message: () -> Any): V`
 
 Unwraps a result, yielding the content of an `Ok`.
 
 Throws an `UnwrapException` if the value is an `Err`, with a message including the passed `message`, and the content of the `Err`.
 
 ```kotlin
-Err(1994).expect("the year should be")
+Err(1994).expect { "the year should be" }
 // throws UnwrapException("the year should be 1994")
 ```
 
@@ -246,13 +246,13 @@ val error = Err("example").unwrapError()
 
 ### [`Result.expect_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect_err)
 
-`<V, E> Result<V, E>.expectError(message: String): E`
+`<V, E> Result<V, E>.expectError(message: () -> Any): E`
 
 Unwraps a result, yielding the content of an `Err`.
 
 Throws an `UnwrapException` if the value is an `Ok`, with a message including the passed `message`, and the content of the `Ok`.
 
 ```kotlin
-Ok(2010).expectError("the year should be")
+Ok(2010).expectError { "the year should be" }
 // throws UnwrapException("the year should be 2010")
 ```
