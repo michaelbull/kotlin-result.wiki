@@ -78,12 +78,12 @@ if (result is Err) {
 
 ### [`Either.fromLeft`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:fromLeft)
 
-`<V, E> Result<V, E>.getOr(default: V): V`
+`<V, E> Result<V, E>.getOr(default: () -> V): V`
 
 Return the value of an `Ok`-result or a default value otherwise.
 
 ```kotlin
-val value: String = Err("error").getOr("default")
+val value: String = Err("error").getOr { "default" }
 // value = "default"
 ```
 
@@ -91,12 +91,12 @@ val value: String = Err("error").getOr("default")
 
 ### [`Either.fromRight`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:fromRight)
 
-`<V, E> Result<V, E>.getErrorOr(default: E): E`
+`<V, E> Result<V, E>.getErrorOr(default: () -> E): E`
 
 Return the error of an `Err`-result or a default value otherwise.
 
 ```kotlin
-val error: String = Ok("hello").getErrorOr("world")
+val error: String = Ok("hello").getErrorOr { "world" }
 // error = "world"
 ```
 
