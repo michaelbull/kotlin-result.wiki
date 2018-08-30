@@ -39,6 +39,7 @@ The given function is applied if this is `Ok`.
 
 ```kotlin
 Ok(12).andThen { "flower" } // Result: Ok("flower")
+Err(12).andThen { "flower" }  // Result: Err(12)
 ```
 
 ---
