@@ -20,13 +20,13 @@ logger.info(result.mapEither(
 
 ### [`Either.getOrElse`](http://www.scala-lang.org/api/2.12.0/scala/util/Either.html#getOrElse[BB>:B](or:=>BB):BB)
 
-`<V, E> Result<V, E>.getOr(default: () -> V): V`
+`<V, E> Result<V, E>.getOr(default: V): V`
 
 Returns the `value` from this `Ok` or the given argument if this is an `Err`.
 
 ```kotlin
-Ok(12).getOr { 17 } // 12
-Err(12).getOr{ 17 }  // 17
+Ok(12).getOr(17) // 12
+Err(12).getOr(17)  // 17
 ```
 
 ---
