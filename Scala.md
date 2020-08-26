@@ -10,10 +10,13 @@ Applies `success` if this is `Ok` or `failure` if this is an `Err`.
 
 ```kotlin
 val result = possiblyFailingOperation()
-logger.info(result.mapEither(
+
+val message = result.mapEither(
     success = { "Operation produced value: ${it.value}" },
     failure = { "Operation failed with ${it.reason}" }
-))
+)
+
+logger.info(message)
 ```
 
 ---
