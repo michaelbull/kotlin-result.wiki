@@ -71,11 +71,41 @@ val value = Ok(10).map { it + 20 }.get()
 
 ---
 
+### [`Result.map_or`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_or)
+
+`<V, E, U> Result<V, E>.mapOr(default: U, transform: (V) -> U): U`
+
+Applies a function to the contained value (if `Ok`), or returns the provided `default` (if `Err`).
+
+Arguments passed to `mapOr` are eagerly evaluated; if you are passing the result of a function call, it is recommended to use `mapOrElse`, which is lazily evaluated.
+
+```kotlin
+val result = Ok(55).andThen { Err(100) }.mapOr(200)
+// result = 200
+```
+
+---
+
+### [`Result.map_or_else`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_or_else)
+
+`<V, E, U> Result<V, E>.mapOrElse(default: (E) -> U, transform: (V) -> U): U`
+
+Maps a `Result<V, E>` to `U` by applying a function to a contained `Ok` value, or a fallback function to a contained `Err` value.
+
+This function can be used to unpack a successful result while handling an error.
+
+```kotlin
+val result = Ok(55).andThen { Err(100) }.mapOrElse { 100 + 50 }
+// result = 150
+```
+
+---
+
 ### [`Result.map_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err)
 
 `<V, E, F> Result<V, E>.mapError(transform: (E) -> F): Result<V, F>`
 
-Maps a Result<V, E> to Result<V, F> by applying a function to a contained `Err` value, leaving an `Ok` value untouched.
+Maps a `Result<V, E>` to `Result<V, F>` by applying a function to a contained `Err` value, leaving an `Ok` value untouched.
 
 This function can be used to pass through a successful result while handling an error.
 
@@ -83,7 +113,6 @@ This function can be used to pass through a successful result while handling an 
 val error = Ok(55).andThen { Err(100) }.mapError { Err(500) }.getError()
 // error = 500
 ```
-
 ---
 
 ### [`Result.iter`](https://doc.rust-lang.org/std/result/enum.Result.html#method.iter)
@@ -151,7 +180,7 @@ val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 
 `<V, E> Result<V, E>.or(result: () -> Result<V, E>): Result<V, E>`
 
-Returns `result` if the result is `Err`, otherwise returns the `Ok` value of `self`.
+Returns `result` if the result is `Err`, otherwise returns the `Ok` value of `this`.
 
 ```kotlin
 val value = Ok(500).or { Ok(1000) }.get()
@@ -179,7 +208,7 @@ val value = Err(4000).orElse { Ok(2000) }.get()
 
 `<V, E> Result<V, E>.getOr(default: () -> V): V`
 
-Unwraps a result, yielding the content of an `Ok`. Else, it returns `default`.
+Unwraps a `Result<V, E>`, yielding the content of an `Ok`. Else, it returns `default`.
 
 ```kotlin
 val value = Err("error").getOr { "default" }
@@ -192,7 +221,7 @@ val value = Err("error").getOr { "default" }
 
 `<V, E> Result<V, E>.getOrElse(transform: (E) -> V): V`
 
-Unwraps a result, yielding the content of an `Ok`. If the value is an `Err` then it calls `transform` with its value.
+Unwraps a `Result<V, E>`, yielding the content of an `Ok`. If the value is an `Err` then it calls `transform` with its value.
 
 ```kotlin
 val value = Err("hello").getOrElse { "world" }
@@ -248,7 +277,7 @@ val error = Err("example").unwrapError()
 
 `<V, E> Result<V, E>.expectError(message: () -> Any): E`
 
-Unwraps a result, yielding the content of an `Err`.
+Unwraps a `Result<V, E>`, yielding the content of an `Err`.
 
 Throws an `UnwrapException` if the value is an `Ok`, with a message including the passed `message`, and the content of the `Ok`.
 
