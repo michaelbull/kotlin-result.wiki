@@ -48,3 +48,10 @@ Err(12).andThen { "flower" }  // Result: Err(12)
 `<V, E> Result<V, E>.get(): V?`
 
 Returns the value if it exists or `null` if this is an `Err`.
+
+---
+### [`MergeableEither.merge`](https://www.scala-lang.org/api/2.12.0/scala/util/Either$$MergeableEither.html#merge:A)
+
+`<V : U, E : U, U> Result<V, E>.merge(): U`
+
+Allows use of a `merge` method to extract values from `Result` instances regardless of whether they are `Ok` or `Err`.
