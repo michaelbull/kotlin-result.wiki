@@ -9,11 +9,11 @@ Mappings from Scala's [`Either`](http://www.scala-lang.org/api/2.12.0/scala/util
 Applies `success` if this is `Ok` or `failure` if this is an `Err`.
 
 ```kotlin
-val result = possiblyFailingOperation()
+val result: Result<Int, Exception> = possiblyFailingOperation()
 
-val message = result.mapEither(
+val message: String = result.mapEither(
     success = { "Operation produced value: ${it.value}" },
-    failure = { "Operation failed with ${it.reason}" }
+    failure = { "Operation failed with ${it.message}" }
 )
 
 logger.info(message)
