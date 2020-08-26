@@ -150,9 +150,9 @@ iterator.remove()
 
 ### [`Result.and`](https://doc.rust-lang.org/std/result/enum.Result.html#method.and)
 
-`<V, E> Result<V, E>.and(result: () -> Result<V, E>): Result<V, E>`
+`<V, E> Result<V, E>.and(result: Result<V, E>): Result<V, E>`
 
-Returns `result` if the result is `Ok`, otherwise returns the `Err` value of `this`.
+Returns `result` if this `Result<V, E>` is `Ok`, otherwise returns the `Err` value of `this`.
 
 ```kotlin
 val error = Ok(300).and { Err("hello world") }.getError()
@@ -165,7 +165,7 @@ val error = Ok(300).and { Err("hello world") }.getError()
 
 `<V, E, U> Result<V, E>.andThen(transform: (V) -> Result<U, E>): Result<U, E>`
 
-Calls `transform` if the result is `Ok`, otherwise returns the `Err` value of `this`.
+Calls `transform` if this `Result<V, E>` is `Ok`, otherwise returns the `Err` value of `this`.
 
 This function can be used for control flow based on `Result` values.
 
@@ -178,9 +178,9 @@ val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
 
 ### [`Result.or`](https://doc.rust-lang.org/std/result/enum.Result.html#method.or)
 
-`<V, E> Result<V, E>.or(result: () -> Result<V, E>): Result<V, E>`
+`<V, E> Result<V, E>.or(result: Result<V, E>): Result<V, E>`
 
-Returns `result` if the result is `Err`, otherwise returns the `Ok` value of `this`.
+Returns `result` if this `Result<V, E>` is `Err`, otherwise returns the `Ok` value of `this`.
 
 ```kotlin
 val value = Ok(500).or { Ok(1000) }.get()
@@ -206,9 +206,11 @@ val value = Err(4000).orElse { Ok(2000) }.get()
 
 ### [`Result.unwrap_or`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_or)
 
-`<V, E> Result<V, E>.getOr(default: () -> V): V`
+`<V, E> Result<V, E>.getOr(default: V): V`
 
 Unwraps a `Result<V, E>`, yielding the content of an `Ok`. Else, it returns `default`.
+
+Arguments passed to `getOr` are eagerly evaluated; if you are passing the result of a function call, it is recommended to use `getOrElse`, which is lazily evaluated.
 
 ```kotlin
 val value = Err("error").getOr { "default" }
@@ -221,7 +223,7 @@ val value = Err("error").getOr { "default" }
 
 `<V, E> Result<V, E>.getOrElse(transform: (E) -> V): V`
 
-Unwraps a `Result<V, E>`, yielding the content of an `Ok`. If the value is an `Err` then it calls `transform` with its value.
+Returns the contained `Ok` value or computes it from a function.
 
 ```kotlin
 val value = Err("hello").getOrElse { "world" }
