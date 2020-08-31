@@ -1,4 +1,4 @@
-Mappings from Scala's [`Either`](http://www.scala-lang.org/api/2.12.0/scala/util/Either.html) type to `kotlin-result`.
+Mappings from Scala's [`Either`](http://www.scala-lang.org/api/2.12.0/scala/util/Either.html) and [`MergeableEither`](https://www.scala-lang.org/api/2.12.0/scala/util/Either$$MergeableEither.html) types to `kotlin-result`.
 
 * [Either.fold](#eitherfold)
 * [Either.getOrElse](#eithergetorelse)
