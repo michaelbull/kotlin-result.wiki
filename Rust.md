@@ -118,8 +118,8 @@ Maps a `Result<V, E>` to `Result<V, F>` by applying a function to a contained `E
 This function can be used to pass through a successful result while handling an error.
 
 ```kotlin
-val error = Ok(55).andThen { Err(100) }.mapError { Err(500) }.getError()
-// error = 500
+val result = Ok(55).andThen { Err(100) }.mapError { 500 }
+// result = Err(500)
 ```
 ---
 
