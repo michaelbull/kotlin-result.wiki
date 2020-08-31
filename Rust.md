@@ -163,8 +163,8 @@ iterator.remove()
 Returns `result` if this `Result<V, E>` is `Ok`, otherwise returns the `Err` value of `this`.
 
 ```kotlin
-val error = Ok(300).and { Err("hello world") }.getError()
-// error = "hello world"
+val result = Ok(300).and(Err("hello world"))
+// result = Err("hello world")
 ```
 
 ---
@@ -178,8 +178,20 @@ Calls `transform` if this `Result<V, E>` is `Ok`, otherwise returns the `Err` va
 This function can be used for control flow based on `Result` values.
 
 ```kotlin
-val value = Ok(20).andThen { Ok(it + 30) }.andThen { Ok(it + 40) }.get()
-// value = 90
+fun sq(x: Int) = Ok(x * x)
+fun err(x: Int) = Err(x)
+    
+val result = Ok(2).andThen(::sq).andThen(::sq)
+// result = Ok(16)
+    
+val result = Ok(2).andThen(::sq).andThen(::err)
+// result = Err(4)
+    
+val result = Ok(2).andThen(::err).andThen(::sq)
+// result = Err(2)
+    
+val result = Err(3).andThen(::sq).andThen(::sq)
+// result = Err(3)
 ```
 
 ---
