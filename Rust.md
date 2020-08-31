@@ -337,6 +337,8 @@ Err(1994).expect { "the year should be" }
 
 ### [`Result.unwrap_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_err)
 
+`<V, E> Result<V, E>.unwrapError(): E`
+
 Unwraps a result, yielding the content of an `Err`.
 
 Throws an `UnwrapException` if the value is an `Ok`, with a custom message provided by the `Ok`'s value.
