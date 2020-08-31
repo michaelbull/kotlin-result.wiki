@@ -1,5 +1,3 @@
-# Haskell
-
 Mappings from Haskell's [`Either`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html) and [`Bifunctor`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Bifunctor.html) types to `kotlin-result`.
 
 * [Either.either](#eithereither)
