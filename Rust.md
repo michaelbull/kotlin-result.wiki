@@ -165,8 +165,17 @@ iterator.remove()
 Returns `result` if this `Result<V, E>` is `Ok`, otherwise returns the `Err` value of `this`.
 
 ```kotlin
-val result = Ok(300).and(Err("hello world"))
-// result = Err("hello world")
+val result = Ok(2).and(Err("late error"))
+// result = Err("late error")
+
+val result = Err("early error").and(Ok("foo"))
+// result = Err("early error")
+
+val result = Err("not a 2").and(Err("late error"))
+// result = Err("not a 2")
+
+val result = Ok(2).and(Ok("different result type"))
+// result = Ok("different result type")
 ```
 
 ---
