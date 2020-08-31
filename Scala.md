@@ -1,4 +1,12 @@
+# Scala
+
 Mappings from Scala's [`Either`](http://www.scala-lang.org/api/2.12.0/scala/util/Either.html) type to `kotlin-result`.
+
+* [Either.fold](#eitherfold)
+* [Either.getOrElse](#eithergetorelse)
+* [Either.map](#eithermap)
+* [Either.toOption](#eithertooption)
+* [MergeableEither.merge](#mergeableeithermerge)
 
 ---
 
