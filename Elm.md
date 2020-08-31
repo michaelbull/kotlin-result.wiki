@@ -1,4 +1,17 @@
+# Elm
+
 Mappings from Elm's [`Result`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result) type to `kotlin-result`.
+
+* [Result.map](#resultmap)
+* [Result.andThen](#resultandthen)
+* [Result.withDefault](#resultwithdefault)
+* [Result.toMaybe](#resulttomaybe)
+* [Result.mapError](#resultmaperror)
+* [Result.Extra.isOk](#resultextraisok)
+* [Result.Extra.isErr](#resultextraiserr)
+* [Result.Extra.extract](#resultextraextract)
+* [Result.Extra.mapBoth](#resultextramapboth)
+* [Result.Extra.combine](#resultextracombine)
 
 ---
 
