@@ -98,8 +98,13 @@ Maps a `Result<V, E>` to `U` by applying a function to a contained `Ok` value, o
 This function can be used to unpack a successful result while handling an error.
 
 ```kotlin
-val result = Ok(55).andThen { Err(100) }.mapOrElse { 100 + 50 }
-// result = 150
+val k = 21
+val result = Ok("foo").mapOrElse({ k * 2 }, String::length)
+// result = 3
+
+val k = 21
+val result = Err("foo").mapOrElse({ k * 2 }, String::length)
+// result = 42
 ```
 
 ---
