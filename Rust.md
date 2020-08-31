@@ -1,4 +1,27 @@
+# Rust
+
 Mappings from Rust's [`Result`](https://doc.rust-lang.org/std/result/enum.Result.html) type to `kotlin-result`.
+
+* [Result.is_ok](#resultis_ok)
+* [Result.is_err](#resultis_err)
+* [Result.ok](#resultok)
+* [Result.err](#resulterr)
+* [Result.map](#resultmap)
+* [Result.map_or](#resultmap_or)
+* [Result.map_or_else](#resultmap_or_else)
+* [Result.map_err](#resultmap_err)
+* [Result.iter](#resultiter)
+* [Result.iter_mut](#resultiter_mut)
+* [Result.and](#resultand)
+* [Result.and_then](#resultand_then)
+* [Result.or](#resultor)
+* [Result.or_else](#resultor_else)
+* [Result.unwrap_or](#resultunwrap_or)
+* [Result.unwrap_or_else](#resultunwrap_or_else)
+* [Result.unwrap](#resultunwrap)
+* [Result.expect](#resultexpect)
+* [Result.unwrap_err](#resultunwrap_err)
+* [Result.expect_err](#resultexpect_err)
 
 ---
 
