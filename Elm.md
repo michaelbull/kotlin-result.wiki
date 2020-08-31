@@ -1,4 +1,4 @@
-Mappings from Elm's [`Result`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result) type to `kotlin-result`.
+Mappings from Elm's [`Result`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result) and [`Result.Extra`](https://package.elm-lang.org/packages/circuithub/elm-result-extra/1.4.0/Result-Extra) types to `kotlin-result`.
 
 * [Result.map](#resultmap)
 * [Result.andThen](#resultandthen)
