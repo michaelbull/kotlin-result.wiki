@@ -60,8 +60,8 @@ Returns the value if it exists or `null` if this is an `Err`.
 Allows use of a `merge` method to extract values from `Result` instances regardless of whether they are `Ok` or `Err`.
 
 ```kotlin
-val ok = Ok(listOf(1)) as Result<List<Int>, Set<Int>>
-val err = Err(setOf(1)) as Result<List<Int>, Set<Int>>
-val mergedOk: Collection<Int> = ok.merge() // listOf<Int>(1)
-val mergedErr: Collection<Int> = err.merge() // setOf<Int>(1)
+val ok = Ok(listOf(1, 2, 3)) as Result<List<Int>, Set<Int>>
+val err = Err(setOf(4, 5, 6)) as Result<List<Int>, Set<Int>>
+val mergedOk: Collection<Int> = ok.merge() // listOf<Int>(1, 2, 3)
+val mergedErr: Collection<Int> = err.merge() // setOf<Int>(4, 5, 6)
 ```
