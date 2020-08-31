@@ -205,8 +205,17 @@ val result = Err(3).andThen(::sq).andThen(::sq)
 Returns `result` if this `Result<V, E>` is `Err`, otherwise returns the `Ok` value of `this`.
 
 ```kotlin
-val value = Ok(500).or { Ok(1000) }.get()
-// value = 500
+val result = Ok(2).or(Err("late error"))
+// result = Ok(2)
+
+val result = Err("early error").or(Ok(2))
+// result = Ok(2)
+
+val result = Err("not a 2").or(Err("late error"))
+// result = Err("late error")
+    
+val result = Ok(2).or(Ok(100))
+// result = Ok(2)
 ```
 
 ---
@@ -220,8 +229,20 @@ Calls `transform` if the result is `Err`, otherwise returns the `Ok` value of `t
 This function can be used for control flow based on result values.
 
 ```kotlin
-val value = Err(4000).orElse { Ok(2000) }.get()
-// value = 2000
+fun sq(x: Int) = Ok(x * x)
+fun err(x: Int) = Err(x)
+
+val result = Ok(2).orElse(::sq).orElse(::sq)
+// result = Ok(2)
+
+val result = Ok(2).orElse(::err).orElse(::sq)
+// result = Ok(2)
+
+val result = Err(3).orElse(::sq).orElse(::err)
+// result = Ok(9)
+
+val result = Err(3).orElse(::err).orElse(::err)
+// result = Err(3)
 ```
 
 ---
@@ -235,7 +256,7 @@ Unwraps a `Result<V, E>`, yielding the content of an `Ok`. Else, it returns `def
 Arguments passed to `getOr` are eagerly evaluated; if you are passing the result of a function call, it is recommended to use `getOrElse`, which is lazily evaluated.
 
 ```kotlin
-val value = Err("error").getOr { "default" }
+val value = Err("error").getOr("default")
 // value = default
 ```
 
