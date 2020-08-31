@@ -45,6 +45,8 @@ val error = Err("example").get()
 
 ### [`Result.err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.err)
 
+`<V, E> Result<V, E>.getError(): E?`
+
 Converts from `Result<V, E>` to `E?`.
 
 ```kotlin
