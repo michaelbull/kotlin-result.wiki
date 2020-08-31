@@ -67,8 +67,8 @@ Maps a `Result<V, E>` to `Result<U, E>` by applying a function to a contained `O
 This function can be used to compose the results of two functions.
 
 ```kotlin
-val value = Ok(10).map { it + 20 }.get()
-// value = 30
+val result = Ok(10).map { it + 20 }
+// result = Ok(30)
 ```
 
 ---
