@@ -80,8 +80,11 @@ Applies a function to the contained value (if `Ok`), or returns the provided `de
 Arguments passed to `mapOr` are eagerly evaluated; if you are passing the result of a function call, it is recommended to use `mapOrElse`, which is lazily evaluated.
 
 ```kotlin
-val result = Ok(55).andThen { Err(100) }.mapOr(200)
-// result = 200
+val result = Ok("foo").mapOr(42, String::length)
+// result = 3
+
+val result = Err("foo").mapOr(42, String::length)
+// result = 42
 ```
 
 ---
