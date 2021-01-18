@@ -99,7 +99,7 @@ Check whether the result is `Err` without unwrapping it.
 
 ```kotlin
 val result = Err(500)
-if (result is Error) {
+if (result is Err) {
     println("Result is not ok")
 }
 ```
