@@ -148,4 +148,11 @@ val values = combine(
     Ok(60)
 ).get()
 // values = [ 20, 40, 60 ]
+
+val error = combine(
+    Ok(20),
+    Err(40),
+    Ok(60)
+)
+// error = Err(40)
 ```
