@@ -1,181 +1,28 @@
 Mappings from Rust's [`Result`](https://doc.rust-lang.org/std/result/enum.Result.html) type to `kotlin-result`.
 
-* [Result.is_ok](#resultis_ok)
-* [Result.is_err](#resultis_err)
-* [Result.ok](#resultok)
-* [Result.err](#resulterr)
-* [Result.map](#resultmap)
-* [Result.map_or](#resultmap_or)
-* [Result.map_or_else](#resultmap_or_else)
-* [Result.map_err](#resultmap_err)
-* [Result.iter](#resultiter)
-* [Result.iter_mut](#resultiter_mut)
 * [Result.and](#resultand)
 * [Result.and_then](#resultand_then)
+* [Result.err](#resulterr)
+* [Result.expect](#resultexpect)
+* [Result.expect_err](#resultexpect_err)
+* [Result.flatten](#resultflatten)
+* [Result.inspect](#resultinspect)
+* [Result.inspect)err](#resultinspect_err)
+* [Result.is_err](#resultis_err)
+* [Result.is_ok](#resultis_ok)
+* [Result.iter](#resultiter)
+* [Result.iter_mut](#resultiter_mut)
+* [Result.map](#resultmap)
+* [Result.map_err](#resultmap_err)
+* [Result.map_or](#resultmap_or)
+* [Result.map_or_else](#resultmap_or_else)
+* [Result.ok](#resultok)
 * [Result.or](#resultor)
 * [Result.or_else](#resultor_else)
+* [Result.unwrap](#resultunwrap)
+* [Result.unwrap_err](#resultunwrap_err)
 * [Result.unwrap_or](#resultunwrap_or)
 * [Result.unwrap_or_else](#resultunwrap_or_else)
-* [Result.unwrap](#resultunwrap)
-* [Result.expect](#resultexpect)
-* [Result.unwrap_err](#resultunwrap_err)
-* [Result.expect_err](#resultexpect_err)
-
----
-
-### [`Result.is_ok`](https://doc.rust-lang.org/std/result/enum.Result.html#method.is_ok)
-
-Returns `true` if the result is `Ok`.
-
-```kotlin
-val result = Ok(500)
-if (result is Ok) {
-    println("Result is ok")
-}
-```
-
----
-
-### [`Result.is_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.is_err)
-
-Returns `true` if the result is `Err`.
-
-```kotlin
-val result = Err(500)
-if (result is Err) {
-    println("Result is not ok")
-}
-```
-
----
-
-### [`Result.ok`](https://doc.rust-lang.org/std/result/enum.Result.html#method.ok)
-
-`<V, E> Result<V, E>.get(): V?`
-
-Converts from `Result<V, E>` to `V?`.
-
-```kotlin
-val value = Ok(230).get()
-val error = Err("example").get()
-// value = 230
-// error = null
-```
-
----
-
-### [`Result.err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.err)
-
-`<V, E> Result<V, E>.getError(): E?`
-
-Converts from `Result<V, E>` to `E?`.
-
-```kotlin
-val value = Ok(230).getError()
-val error = Err("example").getError()
-// value = null
-// error = "example"
-```
-
----
-
-### [`Result.map`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map)
-
-`<V, E, U> Result<V, E>.map(transform: (V) -> U): Result<U, E>`
-
-Maps a `Result<V, E>` to `Result<U, E>` by applying a function to a contained `Ok` value, leaving an `Err` value untouched.
-
-This function can be used to compose the results of two functions.
-
-```kotlin
-val result = Ok(10).map { it + 20 }
-// result = Ok(30)
-```
-
----
-
-### [`Result.map_or`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_or)
-
-`<V, E, U> Result<V, E>.mapOr(default: U, transform: (V) -> U): U`
-
-Applies a function to the contained value (if `Ok`), or returns the provided `default` (if `Err`).
-
-Arguments passed to `mapOr` are eagerly evaluated; if you are passing the result of a function call, it is recommended to use `mapOrElse`, which is lazily evaluated.
-
-```kotlin
-val result = Ok("foo").mapOr(42, String::length)
-// result = 3
-
-val result = Err("foo").mapOr(42, String::length)
-// result = 42
-```
-
----
-
-### [`Result.map_or_else`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_or_else)
-
-`<V, E, U> Result<V, E>.mapOrElse(default: (E) -> U, transform: (V) -> U): U`
-
-Maps a `Result<V, E>` to `U` by applying a function to a contained `Ok` value, or a fallback function to a contained `Err` value.
-
-This function can be used to unpack a successful result while handling an error.
-
-```kotlin
-val k = 21
-val result = Ok("foo").mapOrElse({ k * 2 }, String::length)
-// result = 3
-
-val k = 21
-val result = Err("foo").mapOrElse({ k * 2 }, String::length)
-// result = 42
-```
-
----
-
-### [`Result.map_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err)
-
-`<V, E, F> Result<V, E>.mapError(transform: (E) -> F): Result<V, F>`
-
-Maps a `Result<V, E>` to `Result<V, F>` by applying a function to a contained `Err` value, leaving an `Ok` value untouched.
-
-This function can be used to pass through a successful result while handling an error.
-
-```kotlin
-val result = Ok(55).andThen { Err(100) }.mapError { it * 5 }
-// result = Err(500)
-```
----
-
-### [`Result.iter`](https://doc.rust-lang.org/std/result/enum.Result.html#method.iter)
-
-`<V, E> Result<V, E>.iterator(): Iterator<V>`
-
-Returns an `Iterator` over the possibly contained value.
-
-The iterator yields one value if the result is `Ok`, otherwise throws `NoSuchElementException`.
-
-```kotlin
-val iterator = Ok("hello").iterator()
-// iterator.hasNext() = true
-// iterator.next() = "hello"
-```
-
----
-
-### [`Result.iter_mut`](https://doc.rust-lang.org/std/result/enum.Result.html#method.iter_mut)
-
-`<V, E> Result<V, E>.mutableIterator(): MutableIterator<V>`
-
-Returns a `MutableIterator` over the possibly contained value.
-
-The iterator yields one value if the result is `Ok`, otherwise throws `NoSuchElementException`.
-
-```kotlin
-val iterator = Ok("hello").mutableIterator()
-iterator.remove()
-// iterator.hasNext() = false
-// iterator.next() throws NoSuchElementException
-```
 
 ---
 
@@ -224,6 +71,255 @@ val result = Ok(2).andThen(::err).andThen(::sq)
     
 val result = Err(3).andThen(::sq).andThen(::sq)
 // result = Err(3)
+```
+
+---
+
+### [`Result.err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.err)
+
+`<V, E> Result<V, E>.getError(): E?`
+
+Converts from `Result<V, E>` to `E?`.
+
+```kotlin
+val value = Ok(230).getError()
+val error = Err("example").getError()
+// value = null
+// error = "example"
+```
+
+---
+
+### [`Result.expect`](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect)
+
+`<V, E> Result<V, E>.expect(message: () -> Any): V`
+
+Unwraps a result, yielding the content of an `Ok`.
+
+Throws an `UnwrapException` if the value is an `Err`, with a message including the passed `message`, and the content of the `Err`.
+
+```kotlin
+Err(1994).expect { "the year should be" }
+// throws UnwrapException("the year should be 1994")
+```
+
+---
+
+### [`Result.expect_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect_err)
+
+`<V, E> Result<V, E>.expectError(message: () -> Any): E`
+
+Unwraps a `Result<V, E>`, yielding the content of an `Err`.
+
+Throws an `UnwrapException` if the value is an `Ok`, with a message including the passed `message`, and the content of the `Ok`.
+
+```kotlin
+Ok(2010).expectError { "the year should be" }
+// throws UnwrapException("the year should be 2010")
+```
+
+---
+
+### [`Result.flatten`](https://doc.rust-lang.org/std/result/enum.Result.html#method.flatten)
+
+`<V, E> Result<Result<V, E>, E>.flatten(): Result<V, E>`
+
+Converts from `Result<Result<V, E>, E>` to `Result<V, E>`.
+
+```kotlin
+val result = Ok(Ok("hello")).flatten()
+// result = Ok("hello")
+
+val result = Ok(Err(6)).flatten()
+// result = Err(6)
+
+val result = Err(6).flatten()
+// result = Err(6)
+
+```
+
+Flattening only removes one level of nesting at a time:
+
+```kotlin
+val result = Ok(Ok(Ok("hello"))).flatten()
+// result = Ok(Ok("hello"))
+
+val result = Ok(Ok(Ok("hello"))).flatten().flatten()
+// result = Ok("hello")
+```
+
+---
+
+### [`Result.inspect`](https://doc.rust-lang.org/std/result/enum.Result.html#method.inspect)
+
+`<V, E> Result<V, E>.onSuccess(action: (V) -> Unit): Result<V, E>`
+
+Calls the provided closure with a reference to the contained value (if `Ok`).
+
+```kotlin
+fun tryParse(): Result<Int, ParseError>
+
+val result: Int = "4"
+    .tryParse()
+    .onSuccess { x -> println("original $x") }
+    .map { x -> x.toDouble().pow(3) }
+    .expect { "failed to parse number" }
+```
+
+---
+
+### [`Result.inspect_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.inspect_err)
+
+`Result<V, E>.onFailure(action: (E) -> Unit): Result<V, E>`
+
+Calls the provided closure with a reference to the contained error (if `Err`)
+
+```kotlin
+fun readToString(file: String): Result<String, IoError>
+
+val result = readToString("address.txt")
+    .onFailure { e -> println("failed to read file: $e") }
+```
+
+---
+
+### [`Result.is_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.is_err)
+
+Returns `true` if the result is `Err`.
+
+```kotlin
+val result = Err(500)
+if (result is Err) {
+    println("Result is not ok")
+}
+```
+
+---
+
+### [`Result.is_ok`](https://doc.rust-lang.org/std/result/enum.Result.html#method.is_ok)
+
+Returns `true` if the result is `Ok`.
+
+```kotlin
+val result = Ok(500)
+if (result is Ok) {
+    println("Result is ok")
+}
+```
+
+---
+
+### [`Result.iter`](https://doc.rust-lang.org/std/result/enum.Result.html#method.iter)
+
+`<V, E> Result<V, E>.iterator(): Iterator<V>`
+
+Returns an `Iterator` over the possibly contained value.
+
+The iterator yields one value if the result is `Ok`, otherwise throws `NoSuchElementException`.
+
+```kotlin
+val iterator = Ok("hello").iterator()
+// iterator.hasNext() = true
+// iterator.next() = "hello"
+```
+
+---
+
+### [`Result.iter_mut`](https://doc.rust-lang.org/std/result/enum.Result.html#method.iter_mut)
+
+`<V, E> Result<V, E>.mutableIterator(): MutableIterator<V>`
+
+Returns a `MutableIterator` over the possibly contained value.
+
+The iterator yields one value if the result is `Ok`, otherwise throws `NoSuchElementException`.
+
+```kotlin
+val iterator = Ok("hello").mutableIterator()
+iterator.remove()
+// iterator.hasNext() = false
+// iterator.next() throws NoSuchElementException
+```
+
+---
+
+### [`Result.map`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map)
+
+`<V, E, U> Result<V, E>.map(transform: (V) -> U): Result<U, E>`
+
+Maps a `Result<V, E>` to `Result<U, E>` by applying a function to a contained `Ok` value, leaving an `Err` value untouched.
+
+This function can be used to compose the results of two functions.
+
+```kotlin
+val result = Ok(10).map { it + 20 }
+// result = Ok(30)
+```
+
+---
+
+### [`Result.map_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err)
+
+`<V, E, F> Result<V, E>.mapError(transform: (E) -> F): Result<V, F>`
+
+Maps a `Result<V, E>` to `Result<V, F>` by applying a function to a contained `Err` value, leaving an `Ok` value untouched.
+
+This function can be used to pass through a successful result while handling an error.
+
+```kotlin
+val result = Ok(55).andThen { Err(100) }.mapError { it * 5 }
+// result = Err(500)
+```
+---
+
+### [`Result.map_or`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_or)
+
+`<V, E, U> Result<V, E>.mapOr(default: U, transform: (V) -> U): U`
+
+Applies a function to the contained value (if `Ok`), or returns the provided `default` (if `Err`).
+
+Arguments passed to `mapOr` are eagerly evaluated; if you are passing the result of a function call, it is recommended to use `mapOrElse`, which is lazily evaluated.
+
+```kotlin
+val result = Ok("foo").mapOr(42, String::length)
+// result = 3
+
+val result = Err("foo").mapOr(42, String::length)
+// result = 42
+```
+
+---
+
+### [`Result.map_or_else`](https://doc.rust-lang.org/std/result/enum.Result.html#method.map_or_else)
+
+`<V, E, U> Result<V, E>.mapOrElse(default: (E) -> U, transform: (V) -> U): U`
+
+Maps a `Result<V, E>` to `U` by applying a function to a contained `Ok` value, or a fallback function to a contained `Err` value.
+
+This function can be used to unpack a successful result while handling an error.
+
+```kotlin
+val k = 21
+val result = Ok("foo").mapOrElse({ k * 2 }, String::length)
+// result = 3
+
+val k = 21
+val result = Err("foo").mapOrElse({ k * 2 }, String::length)
+// result = 42
+```
+
+---
+
+### [`Result.ok`](https://doc.rust-lang.org/std/result/enum.Result.html#method.ok)
+
+`<V, E> Result<V, E>.get(): V?`
+
+Converts from `Result<V, E>` to `V?`.
+
+```kotlin
+val value = Ok(230).get()
+val error = Err("example").get()
+// value = 230
+// error = null
 ```
 
 ---
@@ -277,6 +373,36 @@ val result = Err(3).orElse(::err).orElse(::err)
 
 ---
 
+### [`Result.unwrap`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap)
+
+`<V, E> Result<V, E>.unwrap(): V`
+
+Unwraps a result, yielding the content of an `Ok`.
+
+Throws an `UnwrapException` if the value is an `Err`, with a message provided by the `Err`'s value.
+
+```kotlin
+Err(5000).unwrap()
+// throws UnwrapException("called Result.wrap on an Err value 5000")
+```
+
+---
+
+### [`Result.unwrap_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_err)
+
+`<V, E> Result<V, E>.unwrapError(): E`
+
+Unwraps a result, yielding the content of an `Err`.
+
+Throws an `UnwrapException` if the value is an `Ok`, with a custom message provided by the `Ok`'s value.
+
+```kotlin
+val error = Err("example").unwrapError()
+// error = "example"
+```
+
+---
+
 ### [`Result.unwrap_or`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_or)
 
 `<V, E> Result<V, E>.getOr(default: V): V`
@@ -304,61 +430,3 @@ val value = Err("hello").getOrElse { "world" }
 ```
 
 ---
-
-### [`Result.unwrap`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap)
-
-`<V, E> Result<V, E>.unwrap(): V`
-
-Unwraps a result, yielding the content of an `Ok`.
-
-Throws an `UnwrapException` if the value is an `Err`, with a message provided by the `Err`'s value.
-
-```kotlin
-Err(5000).unwrap()
-// throws UnwrapException("called Result.wrap on an Err value 5000")
-```
-
----
-
-### [`Result.expect`](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect)
-
-`<V, E> Result<V, E>.expect(message: () -> Any): V`
-
-Unwraps a result, yielding the content of an `Ok`.
-
-Throws an `UnwrapException` if the value is an `Err`, with a message including the passed `message`, and the content of the `Err`.
-
-```kotlin
-Err(1994).expect { "the year should be" }
-// throws UnwrapException("the year should be 1994")
-```
-
----
-
-### [`Result.unwrap_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_err)
-
-`<V, E> Result<V, E>.unwrapError(): E`
-
-Unwraps a result, yielding the content of an `Err`.
-
-Throws an `UnwrapException` if the value is an `Ok`, with a custom message provided by the `Ok`'s value.
-
-```kotlin
-val error = Err("example").unwrapError()
-// error = "example"
-```
-
----
-
-### [`Result.expect_err`](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect_err)
-
-`<V, E> Result<V, E>.expectError(message: () -> Any): E`
-
-Unwraps a `Result<V, E>`, yielding the content of an `Err`.
-
-Throws an `UnwrapException` if the value is an `Ok`, with a message including the passed `message`, and the content of the `Ok`.
-
-```kotlin
-Ok(2010).expectError { "the year should be" }
-// throws UnwrapException("the year should be 2010")
-```
