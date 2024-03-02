@@ -7,7 +7,7 @@ Mappings from Rust's [`Result`](https://doc.rust-lang.org/std/result/enum.Result
 * [Result.expect_err](#resultexpect_err)
 * [Result.flatten](#resultflatten)
 * [Result.inspect](#resultinspect)
-* [Result.inspect)err](#resultinspect_err)
+* [Result.inspect_err](#resultinspect_err)
 * [Result.is_err](#resultis_err)
 * [Result.is_ok](#resultis_ok)
 * [Result.iter](#resultiter)
