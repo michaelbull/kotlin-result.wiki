@@ -10,14 +10,14 @@ Mappings from Scala's [`Either`](http://www.scala-lang.org/api/2.12.0/scala/util
 
 ### [`Either.fold`](http://www.scala-lang.org/api/2.12.0/scala/util/Either.html#fold[C](fa:A=>C,fb:B=>C):C)
 
-`<V, E, U, F> Result<V, E>.mapEither(success: (V) -> U, failure: (E) -> F): Result<U, F>`
+`<V, E, U> Result<V, E>.mapBoth(success: (V) -> U, failure: (E) -> U): U`
 
 Applies `success` if this is `Ok` or `failure` if this is an `Err`.
 
 ```kotlin
 val result: Result<Int, Exception> = possiblyFailingOperation()
 
-val message: String = result.mapEither(
+val message: String = result.mapBoth(
     success = { "Operation produced value: ${it.value}" },
     failure = { "Operation failed with ${it.message}" }
 )
