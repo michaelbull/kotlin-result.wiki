@@ -189,7 +189,7 @@ Returns `true` if the result is `Err`.
 
 ```kotlin
 val result = Err(500)
-if (result is Err) {
+if (result.isErr) {
     println("Result is not ok")
 }
 ```
@@ -202,7 +202,7 @@ Returns `true` if the result is `Ok`.
 
 ```kotlin
 val result = Ok(500)
-if (result is Ok) {
+if (result.isOk) {
     println("Result is ok")
 }
 ```
