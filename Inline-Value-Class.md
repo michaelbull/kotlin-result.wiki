@@ -1,5 +1,3 @@
-## Inline Value Class
-
 The base `Result` class is modelled as an [inline value class](https://kotlinlang.org/docs/inline-classes.html).
 
 Calls to `Ok` and `Err` do not create a new instance of the `Ok`/`Err` objects - instead these are top-level functions that return a type of `Result`. This achieves code that produces zero object allocations when on the "happy path", i.e. anything that returns an `Ok(value)`. 
