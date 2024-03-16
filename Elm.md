@@ -86,7 +86,7 @@ Check whether the result is `Ok` without unwrapping it.
 
 ```kotlin
 val result = Ok(500)
-if (result is Ok) {
+if (result.isOk) {
     println("Result is ok")
 }
 ```
@@ -99,7 +99,7 @@ Check whether the result is `Err` without unwrapping it.
 
 ```kotlin
 val result = Err(500)
-if (result is Err) {
+if (result.isErr) {
     println("Result is not ok")
 }
 ```
