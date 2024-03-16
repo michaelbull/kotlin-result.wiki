@@ -66,7 +66,7 @@ Return `true` if the result is a `Ok`, `false` otherwise.
 
 ```kotlin
 val result = Ok(500)
-if (result is Ok) {
+if (result.isOk) {
     println("Result is ok")
 }
 ```
@@ -79,7 +79,7 @@ Return `true` if the result is a `Err`, `false` otherwise.
 
 ```kotlin
 val result = Err(600)
-if (result is Err) {
+if (result.isErr) {
     println("Result is not ok")
 }
 ```
