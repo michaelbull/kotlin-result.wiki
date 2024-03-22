@@ -6,6 +6,38 @@ The `Err(error)` function *does* allocate a new object each call by internally w
 
 Below is an example of the bytecode decompiled to Java. Despite three calls to `Ok` and one call to `Err`, there are zero object allocations on the happy path, and just one on the unhappy path.
 
+**Kotlin:**
+
+```kotlin
+sealed interface Error
+object ErrorOne : Error
+object ErrorTwo : Error
+
+fun one(): Result<Int, ErrorOne> {
+    return Ok(50)
+}
+
+fun two(): Int {
+    return 100
+}
+
+fun three(int: Int): Result<Int, Error> {
+    return Ok(int + 25)
+}
+
+fun example() {
+    val result = one()
+        .map { two() }
+        .mapError { ErrorTwo }
+        .andThen(::three)
+        .toString()
+
+    println(result)
+}
+```
+
+**Decompiled Java:**
+
 ```java
 public final class Example {
     @NotNull
