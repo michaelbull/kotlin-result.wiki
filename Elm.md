@@ -1,9 +1,14 @@
 Mappings from Elm's [`Result`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result) and [`Result.Extra`](https://package.elm-lang.org/packages/circuithub/elm-result-extra/1.4.0/Result-Extra) types to `kotlin-result`.
 
 * [Result.map](#resultmap)
+* [Result.map2](#resultmap2)
+* [Result.map3](#resultmap3)
+* [Result.map4](#resultmap4)
+* [Result.map5](#resultmap5)
 * [Result.andThen](#resultandthen)
 * [Result.withDefault](#resultwithdefault)
 * [Result.toMaybe](#resulttomaybe)
+* [Result.fromMaybe](#resultfrommaybe)
 * [Result.mapError](#resultmaperror)
 * [Result.Extra.isOk](#resultextraisok)
 * [Result.Extra.isErr](#resultextraiserr)
@@ -22,6 +27,76 @@ Apply a function to a `Result`. If the result is `Ok`, it will be converted. If 
 ```kotlin
 val value = Ok(10).map { it + 20 }.get()
 // value = 30
+```
+
+---
+
+### [`Result.map2`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result#map2)
+
+`<T1, T2, E, V> zip(producer1: () -> Result<T1, E>, producer2: () -> Result<T2, E>, transform: (T1, T2) -> V): Result<V, E>`
+
+Apply a function if both results are `Ok`. If either result is an `Err`, the first `Err` will propagate through.
+
+```kotlin
+val result = zip(
+    { Ok(10) },
+    { Ok(20) },
+) { a, b -> a + b }
+// result = Ok(30)
+```
+
+---
+
+### [`Result.map3`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result#map3)
+
+`<T1, T2, T3, E, V> zip(producer1: () -> Result<T1, E>, producer2: () -> Result<T2, E>, producer3: () -> Result<T3, E>, transform: (T1, T2, T3) -> V): Result<V, E>`
+
+Apply a function if all three results are `Ok`. If any result is an `Err`, the first `Err` will propagate through.
+
+```kotlin
+val result = zip(
+    { Ok(10) },
+    { Ok(20) },
+    { Ok(30) },
+) { a, b, c -> a + b + c }
+// result = Ok(60)
+```
+
+---
+
+### [`Result.map4`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result#map4)
+
+`<T1, T2, T3, T4, E, V> zip(producer1: () -> Result<T1, E>, producer2: () -> Result<T2, E>, producer3: () -> Result<T3, E>, producer4: () -> Result<T4, E>, transform: (T1, T2, T3, T4) -> V): Result<V, E>`
+
+Apply a function if all four results are `Ok`. If any result is an `Err`, the first `Err` will propagate through.
+
+```kotlin
+val result = zip(
+    { Ok(10) },
+    { Ok(20) },
+    { Ok(30) },
+    { Ok(40) },
+) { a, b, c, d -> a + b + c + d }
+// result = Ok(100)
+```
+
+---
+
+### [`Result.map5`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result#map5)
+
+`<T1, T2, T3, T4, T5, E, V> zip(producer1: () -> Result<T1, E>, producer2: () -> Result<T2, E>, producer3: () -> Result<T3, E>, producer4: () -> Result<T4, E>, producer5: () -> Result<T5, E>, transform: (T1, T2, T3, T4, T5) -> V): Result<V, E>`
+
+Apply a function if all five results are `Ok`. If any result is an `Err`, the first `Err` will propagate through.
+
+```kotlin
+val result = zip(
+    { Ok(10) },
+    { Ok(20) },
+    { Ok(30) },
+    { Ok(40) },
+    { Ok(50) },
+) { a, b, c, d, e -> a + b + c + d + e }
+// result = Ok(150)
 ```
 
 ---
@@ -63,6 +138,22 @@ val value = Ok(230).get()
 val error = Err("example").get()
 // value = 230
 // error = null
+```
+
+---
+
+### [`Result.fromMaybe`](http://package.elm-lang.org/packages/elm-lang/core/latest/Result#fromMaybe)
+
+`<V, E> V?.toResultOr(error: () -> E): Result<V, E>`
+
+Convert a nullable value to a `Result`, using the given error value if `null`.
+
+```kotlin
+val result = "hello".toResultOr { "was null" }
+// result = Ok("hello")
+
+val result = null.toResultOr { "was null" }
+// result = Err("was null")
 ```
 
 ---

@@ -9,6 +9,8 @@ Mappings from Haskell's [`Either`](https://hackage.haskell.org/package/base-4.10
 * [Either.fromRight](#eitherfromright)
 * [Either.partitionEithers](#eitherpartitioneithers)
 * [Bifunctor.bimap](#bifunctorbimap)
+* [Bifunctor.first](#bifunctorfirst)
+* [Bifunctor.second](#bifunctorsecond)
 
 ---
 
@@ -30,12 +32,12 @@ val value: String = Ok("he").mapBoth(
 
 ### [`Either.lefts`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:lefts)
 
-`<V, E> Iterable<Result<V, E>>.getAll(): List<V>`
+`<V, E, R : Result<V, E>> valuesOf(vararg results: R): List<V>`
 
-Extracts from an `Iterable` of `Result` all the `Ok` elements. All the `Ok` elements are extracted in order.
+Extracts from a set of `Result`s all the `Ok` elements. All the `Ok` elements are extracted in order.
 
 ```kotlin
-val values: List<String> = getAll(
+val values: List<String> = valuesOf(
     Ok("hello"),
     Ok("world")
 )
@@ -46,12 +48,12 @@ val values: List<String> = getAll(
 
 ### [`Either.rights`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:rights)
 
-`<V, E> Iterable<Result<V, E>>.getAllErrors(): List<E>`
+`<V, E, R : Result<V, E>> errorsOf(vararg results: R): List<E>`
 
-Extracts from an `Iterable` of `Result` all the `Err` elements. All the `Err` elements are extracted in order.
+Extracts from a set of `Result`s all the `Err` elements. All the `Err` elements are extracted in order.
 
 ```kotlin
-val errors: List<String> = getAllErrors(
+val errors: List<String> = errorsOf(
     Err("error 1"),
     Err("error 2")
 )
@@ -62,7 +64,7 @@ val errors: List<String> = getAllErrors(
 
 ### [`Either.isLeft`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:isLeft)
 
-Return `true` if the result is a `Ok`, `false` otherwise.
+Return `true` if the result is `Ok`, `false` otherwise.
 
 ```kotlin
 val result = Ok(500)
@@ -75,7 +77,7 @@ if (result.isOk) {
 
 ### [`Either.isRight`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:isRight)
 
-Return `true` if the result is a `Err`, `false` otherwise.
+Return `true` if the result is `Err`, `false` otherwise.
 
 ```kotlin
 val result = Err(600)
@@ -88,12 +90,12 @@ if (result.isErr) {
 
 ### [`Either.fromLeft`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:fromLeft)
 
-`<V, E> Result<V, E>.getOr(default: () -> V): V`
+`<V, E> Result<V, E>.getOr(default: V): V`
 
 Return the value of an `Ok`-result or a default value otherwise.
 
 ```kotlin
-val value: String = Err("error").getOr { "default" }
+val value: String = Err("error").getOr("default")
 // value = "default"
 ```
 
@@ -101,12 +103,12 @@ val value: String = Err("error").getOr { "default" }
 
 ### [`Either.fromRight`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Either.html#v:fromRight)
 
-`<V, E> Result<V, E>.getErrorOr(default: () -> E): E`
+`<V, E> Result<V, E>.getErrorOr(default: E): E`
 
 Return the error of an `Err`-result or a default value otherwise.
 
 ```kotlin
-val error: String = Ok("hello").getErrorOr { "world" }
+val error: String = Ok("hello").getErrorOr("world")
 // error = "world"
 ```
 
@@ -149,4 +151,30 @@ val result: Result<String, String> = Err("the reckless").mapEither(
 )
 
 // result = Err("the truth")
+```
+
+---
+
+### [`Bifunctor.first`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Bifunctor.html#v:first)
+
+`<V, E, U> Result<V, E>.map(transform: (V) -> U): Result<U, E>`
+
+Map covariantly over the first argument (the `Ok` value).
+
+```kotlin
+val result = Ok(10).map { it + 20 }
+// result = Ok(30)
+```
+
+---
+
+### [`Bifunctor.second`](https://hackage.haskell.org/package/base-4.10.0.0/docs/Data-Bifunctor.html#v:second)
+
+`<V, E, F> Result<V, E>.mapError(transform: (E) -> F): Result<V, F>`
+
+Map covariantly over the second argument (the `Err` value).
+
+```kotlin
+val result = Err(100).mapError { it * 5 }
+// result = Err(500)
 ```
