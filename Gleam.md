@@ -4,11 +4,14 @@ Mappings from Gleam's [`result`](https://hexdocs.pm/gleam_stdlib/gleam/result.ht
 * [result.flatten](#resultflatten)
 * [result.is_error](#resultis_error)
 * [result.is_ok](#resultis_ok)
+* [result.lazy_or](#resultlazy_or)
 * [result.lazy_unwrap](#resultlazy_unwrap)
 * [result.map](#resultmap)
 * [result.map_error](#resultmap_error)
 * [result.or](#resultor)
 * [result.partition](#resultpartition)
+* [result.replace](#resultreplace)
+* [result.replace_error](#resultreplace_error)
 * [result.try](#resulttry)
 * [result.try_recover](#resulttry_recover)
 * [result.unwrap](#resultunwrap)
@@ -85,6 +88,22 @@ val result = Ok(500)
 if (result.isOk) {
     println("Result is ok")
 }
+```
+
+---
+
+### [`result.lazy_or`](https://hexdocs.pm/gleam_stdlib/gleam/result.html#lazy_or)
+
+`<V, E, F> Result<V, E>.orElse(transform: (E) -> Result<V, F>): Result<V, F>`
+
+Returns the first value if it is `Ok`, otherwise evaluates a function for a fallback result.
+
+```kotlin
+val result = Ok(1).orElse { Ok(2) }
+// result = Ok(1)
+
+val result = Err("error").orElse { Ok(2) }
+// result = Ok(2)
 ```
 
 ---
@@ -171,6 +190,38 @@ val pairs = partition(
 )
 // pairs.first = [ "one", "three" ]
 // pairs.second = [ "two", "four" ]
+```
+
+---
+
+### [`result.replace`](https://hexdocs.pm/gleam_stdlib/gleam/result.html#replace)
+
+`<V, E, U> Result<V, E>.map(transform: (V) -> U): Result<U, E>`
+
+Replaces the `Ok` value with a new value, leaving `Err` unchanged.
+
+```kotlin
+val result = Ok(1).map { 2 }
+// result = Ok(2)
+
+val result = Err("error").map { 2 }
+// result = Err("error")
+```
+
+---
+
+### [`result.replace_error`](https://hexdocs.pm/gleam_stdlib/gleam/result.html#replace_error)
+
+`<V, E, F> Result<V, E>.mapError(transform: (E) -> F): Result<V, F>`
+
+Replaces the `Err` value with a new value, leaving `Ok` unchanged.
+
+```kotlin
+val result = Err("error").mapError { "new error" }
+// result = Err("new error")
+
+val result = Ok(1).mapError { "new error" }
+// result = Ok(1)
 ```
 
 ---
